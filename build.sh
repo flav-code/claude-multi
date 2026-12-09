@@ -15,7 +15,7 @@ PB=/usr/libexec/PlistBuddy
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 # Entitlements tied to Anthropic's provisioning profile: macOS kills the app if they stay
 # without the official signature.
-RESTRICTED=(com.apple.application-identifier com.apple.developer.team-identifier keychain-access-groups)
+RESTRICTED=(com.apple.application-identifier com.apple.developer.team-identifier keychain-access-groups com.apple.developer.associated-domains)
 
 [ -d "$SRC" ] || { echo "Claude.app not found in $APPS: install Claude Desktop first."; exit 1; }
 

@@ -38,6 +38,8 @@ The official Claude updates itself as usual. Each copy notices the new version o
 
 To rebuild by hand: quit the app, run `build.sh N`, reopen it. The data folder is untouched, the session stays signed in.
 
+If a copy closes right at launch after a Claude update, that update most likely added an entitlement that only the official signature may carry (Claude 19.6480 added `associated-domains`). Pull this repo, then rebuild by hand.
+
 ## How it works
 
 1. APFS clone of `Claude.app` (`cp -cR`), which takes almost no disk space.
@@ -50,7 +52,7 @@ To rebuild by hand: quit the app, run `build.sh N`, reopen it. The data folder i
    - refuses to start if its data folder is already used by another Claude window (Claude has no lock, two instances on one folder would corrupt it);
    - rebuilds the app when `Claude.app`'s `CFBundleVersion` changed;
    - starts the real binary with `--user-data-dir=~/Library/Application Support/Claude-N`.
-4. Re-signs locally (ad hoc), without the 3 entitlements tied to Anthropic's provisioning profile (`application-identifier`, `team-identifier`, `keychain-access-groups`) and without `embedded.provisionprofile`. Otherwise macOS kills the app at launch, since the patched `Info.plist` breaks the official signature.
+4. Re-signs locally (ad hoc), without the 4 entitlements tied to Anthropic's provisioning profile (`application-identifier`, `team-identifier`, `keychain-access-groups`, `associated-domains`) and without `embedded.provisionprofile`. Otherwise macOS kills the app at launch, since the patched `Info.plist` breaks the official signature.
 
 ## What doesn't work (already tried)
 
